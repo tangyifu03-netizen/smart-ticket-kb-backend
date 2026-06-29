@@ -1,0 +1,49 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: smart-ticket-kb-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/smart_ticket_kb?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root123456
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+
+mybatis-plus:
+  mapper-locations: classpath:/mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+app:
+  jwt:
+    secret: "smart-ticket-kb-demo-secret-key-change-in-production-2026"
+    expire-hours: 24
+  redis:
+    captcha-prefix: "captcha:"
+    hot-article-prefix: "hot:article:"
+    rate-limit-prefix: "rate:api:"
+  dify:
+    enabled: ${DIFY_ENABLED:false}
+    base-url: ${DIFY_BASE_URL:https://api.dify.ai/v1}
+    api-key: ${DIFY_API_KEY:}
+    workflow-id: ${DIFY_WORKFLOW_ID:}
+    timeout-seconds: ${DIFY_TIMEOUT_SECONDS:20}
